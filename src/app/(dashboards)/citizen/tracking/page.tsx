@@ -24,6 +24,7 @@ export default function TrackingPage() {
   const workerLocation = useWorkerLocation();
 
   return (
+    <>
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="lg:col-span-2 space-y-6">
         <h1 className="text-3xl font-bold">Track Waste Pickup</h1>
@@ -46,7 +47,7 @@ export default function TrackingPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><History /> Pickup History</CardTitle>
             <CardDescription>Last 7 collection days.</CardDescription>
-          </Header>
+          </CardHeader>
           <CardContent>
             <ul className="space-y-4">
               {pickupHistory.map(item => (
@@ -65,5 +66,6 @@ export default function TrackingPage() {
         </Card>
       </div>
     </div>
+    </>
   );
 }

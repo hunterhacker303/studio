@@ -6,10 +6,12 @@ import { ClipboardList, Map, Navigation, CheckCircle, LocateFixed } from "lucide
 import Link from "next/link";
 import { useState } from 'react';
 import { useToast } from "@/hooks/use-toast";
+import { MapComponent } from "@/components/map";
 
 export default function WorkerDashboard() {
   const [isSharing, setIsSharing] = useState(false);
   const [location, setLocation] = useState<{lat: number, lng: number} | null>(null);
+  const [isRouteStarted, setIsRouteStarted] = useState(false);
   const { toast } = useToast();
 
   const handleShareLocation = () => {
@@ -50,7 +52,16 @@ export default function WorkerDashboard() {
     }
   };
 
+  const handleStartRoute = () => {
+    setIsRouteStarted(true);
+    toast({
+        title: "Route Started",
+        description: "Your route is now active.",
+    });
+  };
+
   return (
+    <>
     <div className="grid gap-6">
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold">Worker Dashboard</h1>
@@ -59,7 +70,7 @@ export default function WorkerDashboard() {
                 <LocateFixed className="mr-2 h-4 w-4" />
                 {isSharing ? 'Stop Sharing' : 'Share Location'}
             </Button>
-            <Button>
+            <Button onClick={handleStartRoute}>
                 <Navigation className="mr-2 h-4 w-4" /> Start Route
             </Button>
         </div>
@@ -80,7 +91,7 @@ export default function WorkerDashboard() {
               <CardHeader className="flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium">Route Progress</CardTitle>
                   <CheckCircle className="h-4 w-4 text-muted-foreground" />
-              </Header>
+              </CardHeader>
               <CardContent>
                   <div className="text-2xl font-bold">45% Complete</div>
                   <p className="text-xs text-muted-foreground">3/5 routes finished</p>
@@ -94,8 +105,12 @@ export default function WorkerDashboard() {
           <CardDescription>Turn-by-turn navigation for your assigned collection route.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground">Map with route will be displayed here.</p>
+          <div className="aspect-video bg-muted rounded-lg flex items-center justify-center overflow-hidden">
+            {isRouteStarted ? (
+              <MapComponent center={location || undefined} truckPosition={location || undefined} />
+            ) : (
+              <p className="text-muted-foreground">Click "Start Route" to view the map.</p>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -105,5 +120,6 @@ export default function WorkerDashboard() {
           </Button>
       </div>
     </div>
+    </>
   );
 }
