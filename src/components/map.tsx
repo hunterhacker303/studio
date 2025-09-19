@@ -9,26 +9,31 @@ const containerStyle = {
   height: '100%',
 };
 
-export function MapComponent() {
+interface MapComponentProps {
+    center?: { lat: number; lng: number };
+    truckPosition?: { lat: number; lng: number };
+}
+
+export function MapComponent({ center: initialCenter, truckPosition: initialTruckPosition }: MapComponentProps) {
   const { isLoaded, loadError } = useJsApiLoader({
     id: 'google-map-script',
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''
   });
 
-  const center = useMemo(() => ({
+  const center = useMemo(() => initialCenter || ({
     lat: 40.7128, // Default to New York City
     lng: -74.0060
-  }), []);
+  }), [initialCenter]);
 
-  const truckPosition = useMemo(() => ({
+  const truckPosition = useMemo(() => initialTruckPosition || ({
     lat: 40.715,
     lng: -74.002
-  }), []);
+  }), [initialTruckPosition]);
   
   const mapOptions = useMemo(()=> ({
     disableDefaultUI: true,
     clickableIcons: false,
-    scrollwheel: false,
+    scrollwheel: true, // Allow scrolling to zoom
     styles: [
       {
         "featureType": "all",
@@ -200,7 +205,7 @@ export function MapComponent() {
     <GoogleMap
       mapContainerStyle={containerStyle}
       center={center}
-      zoom={13}
+      zoom={14}
       options={mapOptions}
     >
       <MarkerF

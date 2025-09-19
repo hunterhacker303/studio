@@ -1,6 +1,9 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Truck, Map, Check, History } from "lucide-react";
+import { Truck, Check, History } from "lucide-react";
 import { MapComponent } from "@/components/map";
+import { useMemo } from "react";
 
 const pickupHistory = [
   { date: "2024-07-29", status: "Collected" },
@@ -8,7 +11,18 @@ const pickupHistory = [
   { date: "2024-07-27", status: "Collected" },
 ]
 
+// Simulate getting the worker's live location. In a real app, this would come from a server.
+const useWorkerLocation = () => {
+    return useMemo(() => ({
+        lat: 40.725, // Simulated worker latitude
+        lng: -74.000 // Simulated worker longitude
+    }), []);
+};
+
+
 export default function TrackingPage() {
+  const workerLocation = useWorkerLocation();
+
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="lg:col-span-2 space-y-6">
@@ -16,11 +30,11 @@ export default function TrackingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Truck /> Real-Time Truck Location</CardTitle>
-            <CardDescription>Your assigned truck is on its way. ETA: 15 minutes.</CardDescription>
+            <CardDescription>Your assigned truck is on its way. ETA: 12 minutes.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="aspect-video bg-muted rounded-lg overflow-hidden">
-              <MapComponent />
+              <MapComponent center={workerLocation} truckPosition={workerLocation} />
             </div>
           </CardContent>
         </Card>
