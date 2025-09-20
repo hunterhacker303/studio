@@ -40,8 +40,7 @@ export default function LoginPage() {
         </CardContent>
       </Card>
       <p className="text-center text-muted-foreground text-sm mt-8">
-        This is a simulated login. In a real application, you would be
-        redirected here after a successful login.
+      Our mission is to keep cities clean, reduce environmental impact, and promote sustainable living through technology and community participation.
       </p>
     </div>
   );
